@@ -4,7 +4,7 @@ precision mediump float;
 // Input
 in vec3 model_position;
 in vec3 model_normal;
-in vec2 model_uv;
+in vec2 model_uv; 
 
 // Uniforms
 // material
@@ -25,5 +25,23 @@ out vec4 FragColor;
 
 void main() {
     // Color
-    FragColor = vec4(mat_color * texture(mat_texture, model_uv).rgb, 1.0);
+    vec3 model_color = mat_color * texture(mat_texture, model_uv).rgb;
+    vec3 N = normalize(model_normal);
+    vec3 V = normalize(camera_position - model_position);
+    vec3 diffuse = vec3(0.0, 0.0, 0.0);
+    vec3 specular = vec3(0.0, 0.0, 0.0);
+    for(int i = 0; i < 8; i++){
+        if(i >= num_lights) {
+            break;
+        }
+        vec3 L = normalize(light_positions[i] - model_position);
+        float NLDotProd = max(dot(N, L), 0.0);
+        diffuse += light_colors[i] * NLDotProd;
+        if(NLDotProd > 0.0) {
+            vec3 R = normalize(2.0 * dot(N, L) * N - L);
+            float RVDotProd = max(dot(R, V), 0.0);
+            specular += light_colors[i] * mat_specular * pow(RVDotProd, mat_shininess);
+        }
+    }
+    FragColor = vec4(min((ambient + diffuse) * model_color + specular, vec3(1.0, 1.0, 1.0)), 1.0);
 }
