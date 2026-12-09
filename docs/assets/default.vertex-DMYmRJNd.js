@@ -1,4 +1,4 @@
-import{j as e}from"./index-Cqs2Icpe.js";import{a as t,i as ee,n as te,r as ne,t as re}from"./logDepthDeclaration-DDYV9icM.js";import{t as ie}from"./helperFunctions-BVmFALBq.js";var n=`decalVertexDeclaration`,r=`#ifdef DECAL
+import{j as e}from"./index-D2NIsnz0.js";import{a as t,i as ee,n as te,r as ne,t as re}from"./logDepthDeclaration-DYPyMhJm.js";import{t as ie}from"./helperFunctions-h6jwdcqS.js";var n=`decalVertexDeclaration`,r=`#ifdef DECAL
 uniform vec4 vDecalInfos;uniform mat4 decalMatrix;
 #endif
 `;e.IncludesShadersStore[n]||(e.IncludesShadersStore[n]=r);var ae={name:n,shader:r},i=`defaultVertexDeclaration`,a=`uniform mat4 viewProjection;
