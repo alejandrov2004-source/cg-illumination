@@ -29,14 +29,14 @@ float atHeight(vec2 tex_coord) {
 
 void main() {
     // Find nearby points
-    vec2 nearbyPts = 1.0 / vec2(textureSize(heightmap,0));
-
+    vec2 UVnearbyPts = (1.0 / vec2(textureSize(heightmap,0)));
+    vec2 modelSpacePts = UVnearbyPts * ground_size;
     // Model Space Displacement
-    vec2 uv1 = uv + vec2(nearbyPts.x, 0.0);
-    vec2 uv2 = uv - vec2(0.0, nearbyPts.y);
+    vec2 uv1 = uv + vec2(UVnearbyPts.x, 0.0);
+    vec2 uv2 = uv - vec2(0.0, UVnearbyPts.y);
     vec3 pos1 = vec3(position.x, position.y + atHeight(uv), position.z);
-    vec3 pos2 = vec3(position.x + nearbyPts.x, position.y + atHeight(uv1), position.z);
-    vec3 pos3 = vec3(position.x, position.y + atHeight(uv2), position.z - nearbyPts.y);
+    vec3 pos2 = vec3(position.x + modelSpacePts.x, position.y + atHeight(uv1), position.z);
+    vec3 pos3 = vec3(position.x, position.y + atHeight(uv2), position.z - modelSpacePts.y);
 
     // Get initial position of vertex (prior to height displacement)
     vec3 world_pos = (world * vec4(pos1, 1.0)).xyz;
