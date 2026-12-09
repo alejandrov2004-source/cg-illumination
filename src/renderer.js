@@ -605,6 +605,13 @@ class Renderer {
     console.log(idx);
     this.active_light = idx;
   }
+   moveActiveLight(deltaX, deltaY, deltaZ) {
+    let current_scene = this.scenes[this.active_scene];
+    let selected_light = current_scene.lights[this.active_light];
+    selected_light.position.x = selected_light.position.x + deltaX;
+    selected_light.position.y = selected_light.position.y + deltaY;
+    selected_light.position.z = selected_light.position.z + deltaZ;
+  }
 }
 
 export { Renderer };
