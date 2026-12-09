@@ -164,7 +164,31 @@ onMounted(() => {
     }).catch((err) => {
         console.log(err);
     })
-
+ window.addEventListener("keydown", (event) => {
+    if (data.renderer === null) {
+      return;
+    }
+    let step = 0.1;
+    let pressed_key = event.key.toLowerCase();
+    if (pressed_key === "a") {
+      data.renderer.moveActiveLight(-step, 0, 0);
+    }
+    if (pressed_key === "d") {
+      data.renderer.moveActiveLight(step, 0, 0);
+    }
+    if (pressed_key === "f") {
+      data.renderer.moveActiveLight(0, -step, 0);
+    }
+    if (pressed_key === "r") {
+      data.renderer.moveActiveLight(0, step, 0);
+    }
+    if (pressed_key === "w") {
+      data.renderer.moveActiveLight(0, 0, -step);
+    }
+    if (pressed_key === "s") {
+      data.renderer.moveActiveLight(0, 0, step);
+    }
+  });
     // Render every frame
     engine.runRenderLoop(() => {
         if (data.renderer !== null) {
